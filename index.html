@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Avatar Generator | 天气头像生成器</title>
+    
+    <!-- 中文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/ysbth@latest/dist/优设标题黑/result.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@latest/dist/SmileySans-Oblique/result.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dymh@latest/dist/DouyinSansBold/result.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@chinese-fonts/jnmyt@latest/dist/荆南麦圆体/result.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/alibaba-puhuiti-2/Alibaba-PuHuiTi-Regular/Alibaba-PuHuiTi-Regular.css" rel="stylesheet">
+    
+    <!-- 英文字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Bungee+Shade&family=Cinzel&family=Comfortaa:wght@700&family=Fredoka+One&family=Kanit:wght@800&family=Lobster&family=Monoton&family=Montserrat+Subrayada&family=Orbitron:wght@900&family=Permanent+Marker&family=Press+Start+2P&family=Righteous&family=Russo+One&family=Rye&family=Shrikhand&family=Special+Elite&family=Staatliches&family=Teko:wght@600&family=Black+Ops+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body lang="zh">
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span data-lang="zh">🌤️ 天气头像生成器</span>
+                <span data-lang="en">🌤️ Weather Avatar Generator</span>
+            </h1>
+            <div class="header-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="switchLang('zh')">中文</button>
+                    <button class="lang-btn" onclick="switchLang('en')">English</button>
+                </div>
+                <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切换主题 / Toggle Theme">🌙</button>
+                <button class="announcement-btn" id="announcementBtn" onclick="openAnnouncement()" title="公告 | Announcement">📢</button>
+                <button class="settings-btn" onclick="openAbout()" title="关于 | About">⚙️</button>
+            </div>
+        </div>
+        
+        <div class="weather-section" id="weatherSection">
+            <div class="weather-main">
+                <div class="weather-icon" id="weatherIcon">☀️</div>
+                <div class="weather-info">
+                    <h3 id="locationName">
+                        <span data-lang="zh">北京市</span>
+                        <span data-lang="en">New York</span>
+                    </h3>
+                    <div class="temp" id="temperature">25°</div>
+                    <div class="desc" id="weatherDesc">
+                        <span data-lang="zh">阳光明媚，适合出门</span>
+                        <span data-lang="en">Sunny day, perfect for outdoors</span>
+                    </div>
+                </div>
+            </div>
+            <div class="weather-details">
+                <div class="weather-detail">
+                    <div class="label">
+                        <span data-lang="zh">湿度</span>
+                        <span data-lang="en">Humidity</span>
+                    </div>
+                    <div class="value" id="humidity">45%</div>
+                </div>
+                <div class="weather-detail">
+                    <div class="label">
+                        <span data-lang="zh">风速</span>
+                        <span data-lang="en">Wind</span>
+                    </div>
+                    <div class="value" id="windSpeed">
+                        <span data-lang="zh">3级</span>
+                        <span data-lang="en">8 mph</span>
+                    </div>
+                </div>
+                <div class="weather-detail">
+                    <div class="label">
+                        <span data-lang="zh">空气质量</span>
+                        <span data-lang="en">Air Quality</span>
+                    </div>
+                    <div class="value" id="aqi">
+                        <span data-lang="zh">良</span>
+                        <span data-lang="en">Good</span>
+                    </div>
+                </div>
+            </div>
+            <div class="location-input">
+                <input type="text" id="cityInput" placeholder="输入城市 / Enter city" value="北京 / New York">
+                <button onclick="searchWeather()">🔍</button>
+                <button onclick="getLocation()">📍</button>
+            </div>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="weather-themes">
+            <button class="weather-theme-btn active" onclick="applyWeatherTheme('sunny')">
+                ☀️ <span data-lang="zh">晴天</span><span data-lang="en">Sunny</span>
+            </button>
+            <button class="weather-theme-btn" onclick="applyWeatherTheme('cloudy')">
+                ☁️ <span data-lang="zh">多云</span><span data-lang="en">Cloudy</span>
+            </button>
+            <button class="weather-theme-btn" onclick="applyWeatherTheme('rainy')">
+                🌧️ <span data-lang="zh">雨天</span><span data-lang="en">Rainy</span>
+            </button>
+            <button class="weather-theme-btn" onclick="applyWeatherTheme('snowy')">
+                ❄️ <span data-lang="zh">雪天</span><span data-lang="en">Snowy</span>
+            </button>
+            <button class="weather-theme-btn" onclick="applyWeatherTheme('thunder')">
+                ⚡ <span data-lang="zh">雷暴</span><span data-lang="en">Thunder</span>
+            </button>
+        </div>
+        
+        <div class="main-layout">
+            <div class="preview-area">
+                <div class="preview style-realistic sunny" id="preview">
+                    <span class="letter">A</span>
+                </div>
+            </div>
+
+            <div class="color-picker-area">
+                <div class="picker-title">
+                    <span data-lang="zh">色相 / 饱和度选择</span>
+                    <span data-lang="en">Hue / Saturation</span>
+                </div>
+                <div class="sv-box" id="svBox">
+                    <div class="sv-cursor" id="svCursor" style="left: 56%; top: 8%;"></div>
+                </div>
+                
+                <div class="picker-title">
+                    <span data-lang="zh">色相滑条</span>
+                    <span data-lang="en">Hue Slider</span>
+                </div>
+                <div class="hue-slider" id="hueSlider">
+                    <div class="hue-thumb" id="hueThumb" style="left: 64%;"></div>
+                </div>
+
+                <div class="picker-title">
+                    <span data-lang="zh">RGB 通道调节</span>
+                    <span data-lang="en">RGB Channels</span>
+                </div>
+                <div class="rgb-sliders">
+                    <div class="slider-row">
+                        <span class="slider-label" style="color:#e74c3c">R</span>
+                        <div class="slider-track slider-red" id="redTrack">
+                            <div class="slider-thumb" id="redThumb" style="background:#e74c3c; left: 40%;"></div>
+                        </div>
+                        <span class="slider-value" id="redValue">102</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label" style="color:#27ae60">G</span>
+                        <div class="slider-track slider-green" id="greenTrack">
+                            <div class="slider-thumb" id="greenThumb" style="background:#27ae60; left: 49%;"></div>
+                        </div>
+                        <span class="slider-value" id="greenValue">126</span>
+                    </div>
+                    <div class="slider-row">
+                        <span class="slider-label" style="color:#3498db">B</span>
+                        <div class="slider-track slider-blue" id="blueTrack">
+                            <div class="slider-thumb" id="blueThumb" style="background:#3498db; left: 92%;"></div>
+                        </div>
+                        <span class="slider-value" id="blueValue">234</span>
+                    </div>
+                </div>
+
+                <div class="color-values">
+                    <div class="color-input-group">
+                        <label>HEX</label>
+                        <input type="text" id="hexInput" value="#667eea">
+                    </div>
+                    <div class="color-input-group">
+                        <label>RGB</label>
+                        <input type="text" id="rgbInput" value="102, 126, 234">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-section">
+                <h3>
+                    <span data-lang="zh">输入名字</span>
+                    <span data-lang="en">Enter Name</span>
+                </h3>
+                <input type="text" id="nameInput" placeholder="输入名字 / Enter name" maxlength="10" value="张三 / Alex">
+            </div>
+
+            <div class="control-section">
+                <h3>
+                    <span data-lang="zh">选择风格</span>
+                    <span data-lang="en">Select Style</span>
+                </h3>
+                <div class="style-buttons">
+                    <button class="style-btn active" data-style="realistic">
+                        <span data-lang="zh">写实风</span>
+                        <span data-lang="en">Realistic</span>
+                    </button>
+                    <button class="style-btn" data-style="flat">
+                        <span data-lang="zh">扁平风</span>
+                        <span data-lang="en">Flat</span>
+                    </button>
+                    <button class="style-btn" data-style="glass">
+                        <span data-lang="zh">玻璃风</span>
+                        <span data-lang="en">Glass</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3 id="fontSectionTitle">
+                    <span data-lang="zh">中文字体 (8种)</span>
+                    <span data-lang="en">Artistic Fonts (24)</span>
+                </h3>
+                <div class="font-grid" id="fontGrid"></div>
+            </div>
+            
+            <button class="download-btn" onclick="downloadAvatar()">
+                💾 <span data-lang="zh">下载头像</span><span data-lang="en">Download Avatar</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="announcement-modal" id="announcementModal" onclick="closeAnnouncement(event)">
+        <div class="announcement-content" onclick="event.stopPropagation()">
+            <div class="announcement-header">
+                <div class="announcement-icon">📢</div>
+                <div class="announcement-title">
+                    <span data-lang="zh">本次更新公告</span>
+                    <span data-lang="en">Update Announcement</span>
+                </div>
+            </div>
+            <div class="announcement-body">
+                <div class="update-time" id="updateTime">2026.04.17</div>
+                <ul class="update-list">
+                    <li>
+                        <span class="update-badge">NEW</span>
+                        <span class="update-text">
+                            <span data-lang="zh">接入 Open-Meteo 真实天气 API，支持全球城市实时天气查询</span>
+                            <span data-lang="en">Integrated Open-Meteo real weather API for global cities</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="update-badge">NEW</span>
+                        <span class="update-text">
+                            <span data-lang="zh">新增进度条动画，查询天气时显示加载进度</span>
+                            <span data-lang="en">Added progress bar animation for weather queries</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="update-badge">UI</span>
+                        <span class="update-text">
+                            <span data-lang="zh">优化天气主题按钮样式，添加描边效果</span>
+                            <span data-lang="en">Enhanced weather theme buttons with outline effect</span>
+                        </span>
+                    </li>
+                    <li>
+                        <span class="update-badge">FIX</span>
+                        <span class="update-text">
+                            <span data-lang="zh">修复语言切换时字体显示异常问题</span>
+                            <span data-lang="en">Fixed font display issues when switching languages</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div class="announcement-footer">
+                <label class="dont-show-again">
+                    <input type="checkbox" id="dontShowAgain">
+                    <span data-lang="zh">我知道了，今日不再提醒</span>
+                    <span data-lang="en">Got it, don't remind me today</span>
+                </label>
+                <button class="announcement-close" onclick="closeAnnouncement()">
+                    <span data-lang="zh">关闭</span>
+                    <span data-lang="en">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-modal" id="aboutModal" onclick="closeAbout(event)">
+        <div class="about-content" onclick="event.stopPropagation()">
+            <div class="about-icon">🎨</div>
+            <div class="about-title">
+                <span data-lang="zh">天气头像生成器</span>
+                <span data-lang="en">Weather Avatar Generator</span>
+            </div>
+            <div class="about-info">
+                <div class="about-info-row">
+                    <span class="about-label">
+                        <span data-lang="zh">撰写者</span>
+                        <span data-lang="en">Authors</span>
+                    </span>
+                    <span class="about-value">AI & Pibo</span>
+                </div>
+                <div class="about-info-row">
+                    <span class="about-label">
+                        <span data-lang="zh">版本</span>
+                        <span data-lang="en">Version</span>
+                    </span>
+                    <span class="about-value">v5.2</span>
+                </div>
+                <div class="about-info-row">
+                    <span class="about-label">
+                        <span data-lang="zh">日期</span>
+                        <span data-lang="en">Date</span>
+                    </span>
+                    <span class="about-value">2026.4.17</span>
+                </div>
+            </div>
+            <div class="about-credits">
+                <span data-lang="zh">一款支持真实天气数据的双语头像生成器</span>
+                <span data-lang="en">A bilingual avatar generator with real weather data</span>
+            </div>
+            <button class="about-close" onclick="closeAbout()">
+                <span data-lang="zh">关闭</span>
+                <span data-lang="en">Close</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="download-counter">
+        📥 <span data-lang="zh">总下载次数</span><span data-lang="en">Total Downloads</span>
+        <span class="counter-number" id="counterNumber">0</span>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
